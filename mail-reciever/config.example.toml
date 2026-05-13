@@ -1,0 +1,21 @@
+hostname = "mail.example.com"
+bind_smtp = "0.0.0.0:25"
+bind_submission = "0.0.0.0:587"
+max_message_bytes = 26214400        # 25 MiB
+allowed_domains = ["example.com", "example.org"]
+log_format = "pretty"               # "pretty" | "json"
+
+[storage]
+backend = "filesystem"              # "filesystem" | "s3" | "gcs"
+
+[storage.filesystem]
+root = "/var/mail/maildirs"
+
+[storage.s3]
+bucket = "example-mail"
+prefix = "maildirs/"
+region = "eu-north-1"
+
+[storage.gcs]
+bucket = "example-mail"
+prefix = "maildirs/"

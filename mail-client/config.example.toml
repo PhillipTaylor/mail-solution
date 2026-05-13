@@ -1,0 +1,23 @@
+bind_addr = "127.0.0.1:8080"
+static_dir = "web/dist"
+secure_cookies = false
+session_secret_env = "SESSION_SECRET"
+session_ttl_secs = 1209600  # 14 days
+
+[sqlite]
+path = "mail-client.sqlite"
+
+[storage]
+backend = "filesystem"
+
+[storage.filesystem]
+root = "/var/mail/maildirs"
+
+[storage.s3]
+bucket = "example-mail"
+prefix = "maildirs/"
+region = "eu-north-1"
+
+[storage.gcs]
+bucket = "example-mail"
+prefix = "maildirs/"
